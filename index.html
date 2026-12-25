@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="A playful, private color contrast studio for accessible design.">
-  <title>Contrast Canvas — Color accessibility studio</title>
+  <meta name="theme-color" content="#173d3a">
+  <meta name="description" content="A customizable visual communication board with spoken phrases, printable tiles and offline storage.">
+  <title>Signal Tiles — Visual communication board</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="core.js" defer></script>
@@ -13,38 +13,43 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#lab" aria-label="Contrast Canvas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Contrast<span class="brand-light">Canvas</span></span></a>
-    <nav aria-label="Main navigation"><a class="nav-link active" href="#lab">Color lab</a><a class="nav-link" href="#collection">Collection <span id="nav-count">0</span></a></nav>
-    <div class="private"><span class="privacy-dot"></span> Private workspace</div>
+    <a class="brand" href="#board"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 9h20a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6H17l-7 5v-5a6 6 0 0 1-5-6v-9a6 6 0 0 1 2-6Z" fill="currentColor"/><path d="M13 20h3m4 0h3m4 0h1" stroke="#173d3a" stroke-width="3" stroke-linecap="round"/></svg></span><span>Signal<span class="brand-light">Tiles</span></span></a>
+    <span class="header-divider"></span><span class="header-caption">Visual communication studio</span>
+    <div class="header-status"><span></span> On this device</div>
   </header>
-  <main>
-    <section class="intro" id="lab">
-      <div><div class="eyebrow"><span class="spark">✳</span> ACCESSIBILITY STUDIO</div><h1>Color contrast lab<span class="period">.</span></h1><p>Explore, test, and save color pairs that are easier for everyone to read.</p></div>
-      <div class="hero-art" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="art-core">Aa</span><span class="art-star">✦</span></div>
+  <main id="board">
+    <section class="intro">
+      <div><div class="eyebrow"><span>✳</span> COMMUNICATION WORKSPACE</div><h1>Point. Speak. Connect<span class="accent">.</span></h1><p>Choose a tile to speak a message. Make the board your own.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-tile art-one">✦</div><div class="art-tile art-two">•••</div><div class="art-tile art-three">♥</div></div>
     </section>
     <div class="workspace">
-      <section class="panel controls" aria-labelledby="controls-title">
-        <div class="panel-heading"><div class="section-icon sliders" aria-hidden="true">☷</div><div><div class="kicker">01 / INPUTS</div><h2 id="controls-title">Color controls</h2></div></div>
-        <p class="muted">Pick a foreground and background to test.</p>
-        <div class="color-field"><label for="fg-hex">Foreground <span>Text color</span></label><div class="color-input"><input id="fg-picker" type="color" value="#342456" aria-label="Choose foreground color"><input id="fg-hex" value="#342456" maxlength="7" spellcheck="false" aria-label="Foreground hex color"><span class="hash-label">HEX</span></div></div>
-        <button class="swap" id="swap" type="button" title="Swap foreground and background"><span aria-hidden="true">⇅</span> Swap colors</button>
-        <div class="color-field"><label for="bg-hex">Background <span>Surface color</span></label><div class="color-input"><input id="bg-picker" type="color" value="#F5D86E" aria-label="Choose background color"><input id="bg-hex" value="#F5D86E" maxlength="7" spellcheck="false" aria-label="Background hex color"><span class="hash-label">HEX</span></div></div>
-        <div class="divider"></div>
-        <div class="preset-title">Quick palettes <span>Try a pair</span></div>
-        <div class="presets" id="presets"></div>
-        <button class="primary" id="save" type="button"><span aria-hidden="true">＋</span> Save color pair</button>
-      </section>
-      <section class="panel results" aria-labelledby="preview-title">
-        <div class="panel-heading"><div class="section-icon eye" aria-hidden="true">◉</div><div><div class="kicker">02 / LIVE TEST</div><h2 id="preview-title">Contrast preview</h2></div><span class="live"><i></i> Live</span></div>
-        <div class="preview" id="preview"><div class="preview-top"><span>PREVIEW CANVAS</span><span class="preview-dots">● ● ●</span></div><div class="sample"><div class="sample-aa">Aa</div><div class="sample-copy"><strong>Design that reads well.</strong><span>The quick brown fox jumps over the lazy dog.</span></div></div><div class="preview-bottom"><span class="mini-rule"></span> Sample typography</div></div>
-        <div class="score-row"><div><div class="kicker">CONTRAST RATIO</div><div class="ratio" id="ratio">—</div></div><div class="score-label" id="score-label">Calculating</div></div>
-        <div class="checks" id="checks" aria-live="polite"></div>
-        <div class="fix-row"><div><strong>Need a stronger contrast?</strong><span>Find a nearby accessible color.</span></div><button class="outline" id="fix" type="button">✦ Improve</button></div>
+      <aside class="sidebar">
+        <div class="side-heading"><span class="small-icon" aria-hidden="true">▦</span><h2>Boards</h2></div>
+        <p class="side-note">Choose a set of messages.</p>
+        <div id="board-list" class="board-list"></div>
+        <button class="new-board" id="new-board" type="button">＋ New board</button>
+        <div class="side-divider"></div>
+        <div class="side-heading"><span class="small-icon" aria-hidden="true">⇅</span><h2>Board files</h2></div>
+        <p class="side-note">Keep a backup or share your setup.</p>
+        <div class="file-actions"><button id="export" type="button">↓ Export JSON</button><button id="import" type="button">↑ Import JSON</button></div>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </aside>
+      <section class="board-panel" aria-labelledby="board-title">
+        <div class="board-header"><div><div class="eyebrow compact">ACTIVE BOARD</div><h2 id="board-title">Everyday needs</h2><p id="board-description"></p></div><button class="edit" id="edit" type="button">✎ Edit board</button></div>
+        <div class="toolbar"><div class="language"><label for="language">Voice language</label><select id="language"><option value="en">English</option><option value="es">Español</option></select></div><button class="sound-toggle" id="sound" type="button" aria-pressed="true"><span aria-hidden="true">◖))</span> Voice on</button><button class="print" id="print" type="button">▤ Print</button></div>
+        <div id="tiles" class="tiles"></div>
+        <div class="message-bar" aria-live="polite"><span class="message-icon" aria-hidden="true">◖))</span><div><span class="message-label">LAST MESSAGE</span><strong id="last-message">Select a tile to begin</strong></div><button id="repeat" type="button" disabled>↻ Repeat</button></div>
       </section>
     </div>
-    <section class="collection panel" id="collection" aria-labelledby="collection-title"><div class="collection-head"><div class="panel-heading"><div class="section-icon stack" aria-hidden="true">▧</div><div><div class="kicker">03 / LIBRARY</div><h2 id="collection-title">Saved collection</h2></div></div><button class="outline" id="export" type="button">↓ Export CSS</button></div><div id="saved-list"></div></section>
-    <footer><span>ContrastCanvas <b>✳</b> Color accessibility studio</span><span>WCAG 2 contrast · Stored on this device</span></footer>
+    <footer>Signal Tiles <span>·</span> Private by design <span>·</span> Speech uses your browser’s available voices</footer>
   </main>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="editor"><form id="editor-form"><div class="dialog-head"><h2 id="editor-title">Edit board</h2><button id="close-editor" type="button" aria-label="Close editor">×</button></div>
+    <label for="edit-name">Board name</label><input id="edit-name" maxlength="40" required>
+    <label for="edit-description">Description</label><input id="edit-description" maxlength="90">
+    <div class="editor-subhead"><h3>Tiles</h3><button id="add-tile" type="button">＋ Add tile</button></div>
+    <div id="edit-tiles"></div><p id="editor-error" role="alert" hidden></p>
+    <div class="dialog-actions"><button id="delete-board" type="button">Delete board</button><button class="save" type="submit">Save board</button></div>
+  </form></dialog>
+  <div id="notice" role="status" class="notice"></div>
 </body>
 </html>
