@@ -1,41 +1,31 @@
-# Contrast Canvas
+# Signal Tiles
 
-A playful, local-first color accessibility studio. Test foreground and background colors against WCAG 2 contrast thresholds, find a stronger text color, and collect reusable CSS palettes.
+Point to a picture, share a message. Signal Tiles is a customizable visual communication board for situations where speaking is difficult or inconvenient. It includes illustrated tiles, spoken phrases, English and Spanish presets, printable boards and local backups.
 
-**Live studio:** https://attacker2007.github.io/contrast-canvas/
+**Open the studio:** https://attacker2007.github.io/signal-tiles/
 
-## Use it
+## Getting started
 
-1. Choose colors with the pickers or enter hex values.
-2. Inspect the live preview and AA/AAA checks. Swap colors or try a quick palette.
-3. Select **Improve** to adjust the foreground toward a color that meets 4.5:1 against the current background.
-4. Save pairs to the collection and export them as CSS custom properties.
+1. Choose a board in the sidebar and select a tile. Its message appears below the board and is spoken when voice is on.
+2. Switch voice language between English and Spanish, turn speech off, or repeat the last message.
+3. Use **Edit board** or **New board** to change labels, spoken phrases, pictures and colors. Add, remove or reorder tiles in the editor.
+4. Select **Print** for a paper version of the active board. Use **Export JSON** to back up all boards and **Import JSON** to add boards from a backup.
 
-Your collection is stored in your browser's local storage. No account, analytics, or network requests are needed to use the studio. Clearing browser data removes the collection. Export CSS to keep a separate copy.
+Boards and preferences are saved in browser local storage. Clearing site data removes them. Speech depends on the voices available in your browser and operating system. Some voices may require a network connection. Custom Spanish phrases are optional and fall back to English when missing.
+
+Signal Tiles is a general communication aid. It is not an emergency service or a replacement for an individually tailored communication system.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder with any static web server. For example, with Python installed:
+Open `index.html` in a browser. For a local server, run `python -m http.server 8000` in this folder and visit http://localhost:8000.
 
-```sh
-python -m http.server 8000
-```
+## Test
 
-Visit http://localhost:8000.
-
-## Tests
-
-With Node.js installed:
-
-```sh
-node --test tests/core.test.js
-```
-
-The contrast calculation uses WCAG relative luminance for sRGB colors. Checks cover normal and large text thresholds. Actual accessibility also depends on font size, weight, and the surrounding interface. The suggested adjustment searches blends toward black and white and selects the closer passing result by RGB distance.
+With Node.js installed, run `node --test tests/core.test.js`.
 
 ## Deployment
 
-This is a dependency-free static site. In GitHub repository settings, select **Pages → Deploy from a branch → main / (root)**. Keep all site files at the repository root.
+The site is static and has no build step. In GitHub repository settings, choose **Pages → Deploy from a branch → main / (root)**.
 
 ## License
 
