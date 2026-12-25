@@ -1,25 +1,33 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { normalize, rgb, luminance, contrast, improve } = require("../core.js");
+const { icons, colors, defaults, validateBoards } = require("../core.js");
 
-test("normalizes hex and rejects invalid input", () => {
-  assert.equal(normalize(" #abc "), "#AABBCC");
-  assert.equal(normalize("a1b2c3"), "#A1B2C3");
-  assert.equal(normalize("#zzzzzz"), null);
-  assert.deepEqual(rgb("#1020FF"), [16, 32, 255]);
-});
-test("calculates WCAG contrast and symmetry", () => {
-  assert.equal(luminance("#000000"), 0);
-  assert.equal(luminance("#FFFFFF"), 1);
-  assert.equal(contrast("#000000", "#FFFFFF"), 21);
-  assert.equal(contrast("#123456", "#123456"), 1);
-  assert.equal(contrast("#123456", "#ABCDEF"), contrast("#ABCDEF", "#123456"));
-  assert.ok(Math.abs(contrast("#777777", "#FFFFFF") - 4.4781) < 0.001);
-});
-test("improves low contrast while preserving passing pairs", () => {
-  assert.equal(improve("#000000", "#FFFFFF"), "#000000");
-  for (const [fg, bg] of [["#888888","#FFFFFF"],["#999999","#999999"],["#8888AA","#222233"],["#777777","#777777"]]) {
-    const adjusted = improve(fg, bg);
-    assert.ok(contrast(adjusted, bg) >= 4.5, adjusted + " on " + bg);
+test("preset boards contain valid, independent tiles", () => {
+  const boards = defaults();
+  assert.deepEqual(validateBoards(boards), boards);
+  assert.equal(boards.length, 3);
+  for (const b of boards) for (const t of b.tiles) {
+    assert.ok(Object.hasOwn(icons,t.icon));
+    assert.ok(colors.includes(t.color));
+    assert.ok(t.phrase && t.frase);
   }
+  boards[0].tiles[0].en = "Changed";
+  assert.equal(defaults()[0].tiles[0].en, "Water");
+});
+test("rejects malformed and untrusted backup data", () => {
+  for (const data of [null, [], [{}], [{name:"Empty",tiles:[]}]] ) assert.throws(() => validateBoards(data));
+  const boards = defaults();
+  boards[0].tiles[0].icon = "__proto__";
+  assert.throws(() => validateBoards(boards));
+  boards[0].tiles[0].icon = "water";
+  boards[0].tiles[0].color = "red;alert(1)";
+  assert.throws(() => validateBoards(boards));
+});
+test("trims text and accepts optional translations", () => {
+  const board = defaults()[0];
+  board.name = "  Requests  ";
+  delete board.tiles[0].es; delete board.tiles[0].frase;
+  const result = validateBoards([board])[0];
+  assert.equal(result.name,"Requests");
+  assert.equal(result.tiles[0].frase,"");
 });
