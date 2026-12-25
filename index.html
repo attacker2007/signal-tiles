@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="A playful, private color contrast studio for accessible design.">
+  <title>Contrast Canvas — Color accessibility studio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#lab" aria-label="Contrast Canvas home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Contrast<span class="brand-light">Canvas</span></span></a>
+    <nav aria-label="Main navigation"><a class="nav-link active" href="#lab">Color lab</a><a class="nav-link" href="#collection">Collection <span id="nav-count">0</span></a></nav>
+    <div class="private"><span class="privacy-dot"></span> Private workspace</div>
+  </header>
+  <main>
+    <section class="intro" id="lab">
+      <div><div class="eyebrow"><span class="spark">✳</span> ACCESSIBILITY STUDIO</div><h1>Color contrast lab<span class="period">.</span></h1><p>Explore, test, and save color pairs that are easier for everyone to read.</p></div>
+      <div class="hero-art" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="art-core">Aa</span><span class="art-star">✦</span></div>
+    </section>
+    <div class="workspace">
+      <section class="panel controls" aria-labelledby="controls-title">
+        <div class="panel-heading"><div class="section-icon sliders" aria-hidden="true">☷</div><div><div class="kicker">01 / INPUTS</div><h2 id="controls-title">Color controls</h2></div></div>
+        <p class="muted">Pick a foreground and background to test.</p>
+        <div class="color-field"><label for="fg-hex">Foreground <span>Text color</span></label><div class="color-input"><input id="fg-picker" type="color" value="#342456" aria-label="Choose foreground color"><input id="fg-hex" value="#342456" maxlength="7" spellcheck="false" aria-label="Foreground hex color"><span class="hash-label">HEX</span></div></div>
+        <button class="swap" id="swap" type="button" title="Swap foreground and background"><span aria-hidden="true">⇅</span> Swap colors</button>
+        <div class="color-field"><label for="bg-hex">Background <span>Surface color</span></label><div class="color-input"><input id="bg-picker" type="color" value="#F5D86E" aria-label="Choose background color"><input id="bg-hex" value="#F5D86E" maxlength="7" spellcheck="false" aria-label="Background hex color"><span class="hash-label">HEX</span></div></div>
+        <div class="divider"></div>
+        <div class="preset-title">Quick palettes <span>Try a pair</span></div>
+        <div class="presets" id="presets"></div>
+        <button class="primary" id="save" type="button"><span aria-hidden="true">＋</span> Save color pair</button>
+      </section>
+      <section class="panel results" aria-labelledby="preview-title">
+        <div class="panel-heading"><div class="section-icon eye" aria-hidden="true">◉</div><div><div class="kicker">02 / LIVE TEST</div><h2 id="preview-title">Contrast preview</h2></div><span class="live"><i></i> Live</span></div>
+        <div class="preview" id="preview"><div class="preview-top"><span>PREVIEW CANVAS</span><span class="preview-dots">● ● ●</span></div><div class="sample"><div class="sample-aa">Aa</div><div class="sample-copy"><strong>Design that reads well.</strong><span>The quick brown fox jumps over the lazy dog.</span></div></div><div class="preview-bottom"><span class="mini-rule"></span> Sample typography</div></div>
+        <div class="score-row"><div><div class="kicker">CONTRAST RATIO</div><div class="ratio" id="ratio">—</div></div><div class="score-label" id="score-label">Calculating</div></div>
+        <div class="checks" id="checks" aria-live="polite"></div>
+        <div class="fix-row"><div><strong>Need a stronger contrast?</strong><span>Find a nearby accessible color.</span></div><button class="outline" id="fix" type="button">✦ Improve</button></div>
+      </section>
+    </div>
+    <section class="collection panel" id="collection" aria-labelledby="collection-title"><div class="collection-head"><div class="panel-heading"><div class="section-icon stack" aria-hidden="true">▧</div><div><div class="kicker">03 / LIBRARY</div><h2 id="collection-title">Saved collection</h2></div></div><button class="outline" id="export" type="button">↓ Export CSS</button></div><div id="saved-list"></div></section>
+    <footer><span>ContrastCanvas <b>✳</b> Color accessibility studio</span><span>WCAG 2 contrast · Stored on this device</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
